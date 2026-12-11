@@ -189,7 +189,8 @@ def check_transaction(slack_data):
         except TypeError as e:
             span.set_attribute("error.type", "validation_error")
             span.set_attribute("error.message", str(e))
-            return {"error": f"Invalid payload parameters: {e}"}
+            logging.exception("Payload validation failed")
+            return {"error": "Invalid payload parameters."}
 
         headers = {
             "Content-Type": "application/json;charset=UTF-8",
